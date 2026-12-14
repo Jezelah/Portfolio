@@ -1,319 +1,841 @@
+
+// ========================================
+// PORTFOLIO CONFIGURATION
+// ========================================
+
 const AVATAR_IMAGE = "images/Ramos_headshot.jpg";
 
-let _nextId = 100;
-function nextId() {
-  return _nextId++;
-}
+/*
+    HOW TO ADD NEW CONTENT
 
-function setBackgroundImage(el, src) {
-  if (!src) return;
-  const probe = new Image();
-  probe.onload = () => {
-    el.style.backgroundImage = `url('${src}')`;
-    el.style.backgroundSize = "cover";
-    el.style.backgroundPosition = "center";
-  };
-  probe.onerror = () => {
-    el.style.backgroundImage = "";
-  };
-  probe.src = src;
-}
+    Available types:
 
-function formatDate(dateStr) {
-  const d = new Date(dateStr + "T00:00:00");
-  if (isNaN(d)) return dateStr;
-  return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-}
+    quiz     = Quizzes
+    activity = Activities
+    exam     = Examinations
+    project  = Project Scores
 
-/* Bebi dito po ikaw sa portfolioItems maglalagay ng mga activities na 
-ibibigay ganto format nya
+    Date format: YYYY-MM-DD
 
-{
+    Each item must have a unique ID.
 
- id: no of id,
-    type: "", (activity,quiz,exam) exact words po dapat
-    title: "Quiz 1: Intro to Web Dev",
-    description: "Short quiz covering the basics of HTML, CSS, and JS rules and how browsers render a page.",
-    date: "2026-08-12", YYYY/MM/DD 
-    score: "9/10",
-    images: ["images/Quizzes/Quiz1_DCIT26_front.jpg", "images/Quizzes/Quiz1_DCIT26_back.jpg"]
+    Images must always be inside an array,
+    even if there is only one photo.
+*/
 
-}
-
-TAKE NOTE!!!: sa title bebi exactly words lang na 
-(activity,quiz,exam)
-ayan lang po exact words for the ano kundi di sya magload oki?
-
-TAKE NOTE!!!: about sa images array sya kahit mag-isa lang may bracket pa din po
-[]
-
-ex.
-
-images: ["images/Quizzes/Quiz1_DCIT26_front.jpg"]
-
-TAKE NOTE!!!!: format ng date YYYY/MM/DD
-
-*/ 
+// ========================================
+// PORTFOLIO DATA
+// ========================================
 
 const portfolioItems = [
-  {
-    id: 1,
-    type: "quiz",
-    title: "Quiz 1: Emerging Technologies",
-    description: "Short quiz about Emerging Technologies",
-    date: "2026-08-25",
-    score: "19/20",
-    images: ["images/Quizzes/Quiz1_DCIT26_front.jpg", "images/Quizzes/Quiz1_DCIT26_back.jpg" ]
-  },
 
-  {
-    id: 2,
-    type: "quiz",
-    title: "Quiz 2: Requirements Analysis & Unified Modeling Language",
-    description: "Online Quiz about Requirements Analysis & Unified Modeling Language",
-    date: "2026-08-25",
-    score: "20/20",
-    images: ["images/Quizzes/RAMOS_DCIT26_QUIZ2_MIDTERM.jpg"]
-  },
+    // ====================================
+    // QUIZZES
+    // ====================================
 
-  {
-    id: 3,
-    type: "quiz",
-    title: "Quiz 3: The SOLID Principles",
-    description: "Online Quiz about The SOLID Principles",
-    date: "2026-10-08",
-    score: "20/20",
-    images: ["images/Quizzes/RAMOS_DCIT26_QUIZ3_MIDTERMS.jpg"]
-  },
+    {
+        id: 1,
+        type: "quiz",
+        title: "Quiz 1: Emerging Technologies",
+        description: "Short quiz about Emerging Technologies.",
+        date: "2026-08-25",
+        score: "19/20",
+        images: [
+            "images/Quizzes/Quiz1_DCIT26_front.jpg",
+            "images/Quizzes/Quiz1_DCIT26_back.jpg"
+        ]
+    },
 
-  {
-    id: 4,
-    type: "quiz",
-    title: "Long Quiz: Emerging Technologies, Requirements Analysis, SOLID Principles & Design Patterns",
-    description: "Long Quiz that serves as a preparation for Midterm Examination.",
-    date: "2026-10-05",
-    score: "43/45",
-    images: ["images/Quizzes/RAMOS_DCIT26_LONGQUIZ_MIDTERM.jpg"]
-  },
+    {
+        id: 2,
+        type: "quiz",
+        title: "Quiz 2: Requirements Analysis & Unified Modeling Language",
+        description: "Online quiz covering requirements analysis and UML.",
+        date: "2026-08-25",
+        score: "20/20",
+        images: [
+            "images/Quizzes/RAMOS_DCIT26_QUIZ2_MIDTERM.jpg"
+        ]
+    },
 
-  {
-    id: 5,
-    type: "exam",
-    title: "Midterm Examination",
-    description: "Midterm exam about Emerging Technologies, Requirements Analysis, SOLID Principles & Design Patterns",
-    date: "2026-08-25",
-    score: "68/70",
-    images: ["images/Exams/RAMOS_DCIT26_MIDTERMS_EXAM.jpg"]
-  },
+    {
+        id: 3,
+        type: "quiz",
+        title: "Quiz 3: The SOLID Principles",
+        description: "Online quiz about the SOLID Principles.",
+        date: "2026-10-08",
+        score: "20/20",
+        images: [
+            "images/Quizzes/RAMOS_DCIT26_QUIZ3_MIDTERMS.jpg"
+        ]
+    },
+
+    {
+        id: 4,
+        type: "quiz",
+        title: "Long Quiz: Emerging Technologies, Requirements Analysis, SOLID Principles & Design Patterns",
+        description: "Long quiz in preparation for the midterm examination.",
+        date: "2026-10-05",
+        score: "43/45",
+        images: [
+            "images/Quizzes/RAMOS_DCIT26_LONGQUIZ_MIDTERM.jpg"
+        ]
+    },
+
+    {
+        id: 5,
+        type: "quiz",
+        title: "Quiz 4: Software Review & Inspection",
+        description: "Online Quiz about Software Review & Inspection.",
+        date: "2026-11-21",
+        score: "20/20",
+        images: [
+            "images/Quizzes/RAMOS_DCIT26_QUIZ4.jpg"
+        ]
+    },
+
+    {
+        id: 6,
+        type: "quiz",
+        title: "Quiz 5: Advanced Software Architecture and Design Principles",
+        description: "Online Quiz about Advanced Software Architecture and Design Principles.",
+        date: "2026-11-21",
+        score: "20/20",
+        images: [
+            "images/Quizzes/RAMOS_DCIT26_QUIZ5.jpg"
+        ]
+    },
+
+    
+
+    
+
+
+    
+
+    // ====================================
+    // ACTIVITIES
+    // ====================================
+
+    // Add future activities here.
+
+
+    // ====================================
+    // EXAMINATIONS
+    // ====================================
+
+    {
+        id: 7,
+        type: "exam",
+        title: "Midterm Examination",
+        description: "Midterm examination covering Emerging Technologies, Requirements Analysis, SOLID Principles and Design Patterns.",
+        date: "2026-08-25",
+        score: "68/70",
+        images: [
+            "images/Exams/RAMOS_DCIT26_MIDTERMS_EXAM.jpg"
+        ]
+    },
+
+    // ====================================
+    // PROJECT SCORES
+    // ====================================
+
+    {
+        id: 8,
+        type: "project",
+        title: "DIT Faculty Project Evaluation",
+        description: "Project assessment conducted by designated DIT instructors.",
+        date: "2026-12-11",
+        score: "98/100",
+        images: [
+            "images/Project Scores/DIT_INSTRUCTOR_EVALUATION_SCORE_1.jpg",
+            "images/Project Scores/DIT_INSTRUCTOR_EVALUATION_SCORE_2.jpg"
+        ]
+    },
+
+    {
+        id: 9,
+        type: "project",
+        title: "Final Project Evaluation",
+        description: "Final assessment of the developed system.",
+        date: "2026-12-11",
+        score: "97/100",
+        images: [
+            "images/Project Scores/FINAL_PROJECT_EVALUATION_SCORE_1.jpg",
+            "images/Project Scores/FINAL_PROJECT_EVALUATION_SCORE_2.jpg"
+
+        ]
+    }
 
 ];
 
+
+// ========================================
+// APPLICATION STATE
+// ========================================
+
 let currentView = "quiz";
-let lightboxIndex = 0;
+let selectedItem = null;
 let photoIndex = 0;
-let currentPhotoSrc = "";
+let lastFocusedElement = null;
+
+
+// ========================================
+// HTML ELEMENTS
+// ========================================
 
 const grid = document.getElementById("grid");
-const emptyState = document.getElementById("empty-state");
-const portfolioTitle = document.getElementById("portfolio-title");
-const aboutCard = document.getElementById("about");
+
+const emptyState =
+    document.getElementById("empty-state");
+
+const portfolioTitle =
+    document.getElementById("portfolio-title");
+
+const portfolioHint =
+    document.getElementById("portfolio-hint");
+
+const aboutCard =
+    document.getElementById("about");
+
+const portfolioSection =
+    document.getElementById("portfolio");
+
+const navItems =
+    document.querySelectorAll(".nav-item");
+
+
+// ========================================
+// CATEGORY LABELS
+// ========================================
 
 const viewLabels = {
-  quiz: "Quizzes",
-  activity: "Activities",
-  exam: "Examinations"
+    quiz: "Quizzes",
+    activity: "Activities",
+    exam: "Examinations",
+    project: "Project Scores"
 };
 
 const badgeLabels = {
-  quiz: "Quiz",
-  activity: "Activity",
-  exam: "Exam"
+    quiz: "Quiz",
+    activity: "Activity",
+    exam: "Exam",
+    project: "Project"
 };
 
-function currentItems() {
-  return portfolioItems
-    .filter(item => item.type === currentView)
-    .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+// ========================================
+// HELPER FUNCTIONS
+// ========================================
+
+function formatDate(dateString) {
+
+    if (!dateString) return "";
+
+    const date = new Date(dateString + "T00:00:00");
+
+    if (Number.isNaN(date.getTime())) {
+        return dateString;
+    }
+
+    return date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+
 }
+
+function currentItems() {
+
+    const items = portfolioItems.filter(
+        item => item.type === currentView
+    );
+
+    // Keep project evaluations in their configured order.
+    if (currentView === "project") {
+        return items;
+    }
+
+    // Display newest quizzes and activities first.
+    return items.sort((a, b) => {
+
+        const dateA = Date.parse(a.date) || 0;
+        const dateB = Date.parse(b.date) || 0;
+
+        return dateB - dateA;
+
+    });
+
+}
+
+function setBackgroundImage(element, source) {
+
+    element.style.backgroundImage = "";
+    element.textContent = "";
+
+    const request = (element._imageRequest || 0) + 1;
+
+    element._imageRequest = request;
+
+    if (!source) {
+        element.textContent = "No photo available";
+        return;
+    }
+
+    const image = new Image();
+
+    image.onload = () => {
+
+        if (element._imageRequest !== request) return;
+
+        element.style.backgroundImage =
+            `url("${source}")`;
+
+        element.textContent = "";
+
+    };
+
+    image.onerror = () => {
+
+        if (element._imageRequest !== request) return;
+
+        element.style.backgroundImage = "";
+        element.textContent = "Photo unavailable";
+
+    };
+
+    image.src = source;
+
+}
+
+
+// ========================================
+// RENDER PORTFOLIO CARDS
+// ========================================
 
 function renderGrid() {
-  const items = currentItems();
 
-  grid.innerHTML = "";
-  emptyState.hidden = items.length > 0;
+    const items = currentItems();
 
-  items.forEach((item, index) => {
-    const card = document.createElement("article");
-    card.className = "card";
+    grid.innerHTML = "";
 
-    card.innerHTML = `
-      <button class="card-thumb thumb-${item.type}" aria-label="Open ${item.title} photo"></button>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="badge badge-${item.type}">${badgeLabels[item.type]}</span>
-          <span class="card-date">${formatDate(item.date)}</span>
-        </div>
-        <p class="card-title">${item.title}</p>
-        <p class="card-desc">${item.description}</p>
-        <div class="card-bottom">
-          <span class="score-pill">Score: ${item.score}</span>
-        </div>
-      </div>
-    `;
+    grid.classList.toggle(
+        "project-grid",
+        currentView === "project"
+    );
 
-    const thumb = card.querySelector(".card-thumb");
-    if (item.images && item.images.length) {
-      setBackgroundImage(thumb, item.images[0]);
-    }
-    thumb.addEventListener("click", () => openLightbox(index));
+    emptyState.hidden = items.length > 0;
 
-    grid.appendChild(card);
-  });
+    items.forEach(item => {
+
+        const card = document.createElement("article");
+
+        const isProject = item.type === "project";
+
+        card.className = isProject
+            ? "card project-card"
+            : "card";
+
+        card.innerHTML = `
+            <button
+                class="card-thumb thumb-${item.type}"
+                type="button"
+            ></button>
+
+            <div class="card-body">
+
+                <div class="card-top">
+
+                    <span class="badge badge-${item.type}">
+                        ${badgeLabels[item.type]}
+                    </span>
+
+                    <span class="card-date">
+                        ${formatDate(item.date)}
+                    </span>
+
+                </div>
+
+                <p class="card-title"></p>
+
+                <p class="card-desc"></p>
+
+                <div class="card-bottom">
+                    <span class="score-pill"></span>
+                </div>
+
+            </div>
+        `;
+
+        card.querySelector(".card-title").textContent =
+            item.title;
+
+        card.querySelector(".card-desc").textContent =
+            item.description;
+
+        card.querySelector(".score-pill").textContent =
+            `Score: ${item.score || "Pending"}`;
+
+        const thumbnail =
+            card.querySelector(".card-thumb");
+
+        thumbnail.setAttribute(
+            "aria-label",
+            `Open ${item.title} gallery`
+        );
+
+        setBackgroundImage(
+            thumbnail,
+            item.images?.[0]
+        );
+
+        if (isProject) {
+
+            // Entire project card is clickable.
+            card.addEventListener("click", () => {
+                openLightbox(item);
+            });
+
+        } else {
+
+            // Existing portfolio cards open through their images.
+            thumbnail.addEventListener("click", () => {
+                openLightbox(item);
+            });
+
+        }
+
+        grid.appendChild(card);
+
+    });
+
 }
 
-const navItems = document.querySelectorAll(".nav-item");
 
-navItems.forEach(btn => {
-  btn.addEventListener("click", () => {
-    const view = btn.dataset.view;
+// ========================================
+// NAVIGATION
+// ========================================
 
-    navItems.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+navItems.forEach(button => {
 
-    if (view === "about") {
-      aboutCard.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
+    button.addEventListener("click", () => {
 
-    currentView = view;
-    portfolioTitle.textContent = viewLabels[view];
-    renderGrid();
-    document.querySelector(".portfolio").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
+        const view = button.dataset.view;
+
+        navItems.forEach(navButton => {
+            navButton.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        if (view === "about") {
+
+            aboutCard.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+            return;
+
+        }
+
+        currentView = view;
+
+        portfolioTitle.textContent =
+            viewLabels[view];
+
+        portfolioHint.textContent =
+            view === "project"
+                ? "Select a card to view its photos and score"
+                : "Tap a photo to open the gallery";
+
+        renderGrid();
+
+        portfolioSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
 });
 
-const lightboxOverlay = document.getElementById("lightbox-overlay");
-const lightboxClose = document.getElementById("lightbox-close");
-const lightboxPrev = document.getElementById("lightbox-prev");
-const lightboxNext = document.getElementById("lightbox-next");
-const lightboxImage = document.getElementById("lightbox-image");
-const lightboxCounter = document.getElementById("lightbox-counter");
-const lightboxEyebrow = document.getElementById("lightbox-eyebrow");
-const lightboxDate = document.getElementById("lightbox-date");
-const lightboxTitle = document.getElementById("lightbox-title");
-const lightboxScore = document.getElementById("lightbox-score");
 
-function openLightbox(index) {
-  lightboxIndex = index;
-  photoIndex = 0;
-  renderLightbox();
-  lightboxOverlay.classList.add("open");
+// ========================================
+// IMAGE GALLERY ELEMENTS
+// ========================================
+
+const lightboxOverlay =
+    document.getElementById("lightbox-overlay");
+
+const lightboxClose =
+    document.getElementById("lightbox-close");
+
+const lightboxPrev =
+    document.getElementById("lightbox-prev");
+
+const lightboxNext =
+    document.getElementById("lightbox-next");
+
+const lightboxImage =
+    document.getElementById("lightbox-image");
+
+const lightboxCounter =
+    document.getElementById("lightbox-counter");
+
+const lightboxEyebrow =
+    document.getElementById("lightbox-eyebrow");
+
+const lightboxTitle =
+    document.getElementById("lightbox-title");
+
+const lightboxDate =
+    document.getElementById("lightbox-date");
+
+const lightboxScore =
+    document.getElementById("lightbox-score");
+
+const lightboxDesc =
+    document.getElementById("lightbox-desc");
+
+
+// ========================================
+// FULL-SIZE IMAGE VIEWER
+// ========================================
+
+const fullimageOverlay =
+    document.getElementById("fullimage-overlay");
+
+const fullimageImg =
+    document.getElementById("fullimage-img");
+
+const fullimageClose =
+    document.getElementById("fullimage-close");
+
+const fullimagePrev =
+    document.getElementById("fullimage-prev");
+
+const fullimageNext =
+    document.getElementById("fullimage-next");
+
+const fullimageCounter =
+    document.getElementById("fullimage-counter");
+
+
+// ========================================
+// OPEN IMAGE GALLERY
+// ========================================
+
+function openLightbox(item) {
+
+    selectedItem = item;
+    photoIndex = 0;
+
+    lastFocusedElement = document.activeElement;
+
+    renderLightbox();
+
+    lightboxOverlay.classList.add("open");
+
+    document.body.style.overflow = "hidden";
+
+    lightboxClose.focus();
+
 }
+
+
+// ========================================
+// UPDATE GALLERY CONTENT
+// ========================================
 
 function renderLightbox() {
-  const items = currentItems();
-  const item = items[lightboxIndex];
-  if (!item) return;
 
-  const images = item.images || [];
+    if (!selectedItem) return;
 
-  lightboxEyebrow.textContent = viewLabels[item.type];
-  lightboxTitle.textContent = item.title;
-  lightboxDate.textContent = formatDate(item.date);
+    const images = selectedItem.images || [];
 
-  lightboxImage.className = `lightbox-image thumb-${item.type}`;
-  lightboxImage.style.backgroundImage = "";
-  currentPhotoSrc = "";
-  if (images.length) {
-    currentPhotoSrc = images[photoIndex];
-    setBackgroundImage(lightboxImage, currentPhotoSrc);
-  }
+    lightboxEyebrow.textContent =
+        viewLabels[selectedItem.type];
 
-  const showNav = images.length > 1;
-  lightboxPrev.hidden = !showNav;
-  lightboxNext.hidden = !showNav;
-  lightboxCounter.hidden = !showNav;
-  if (showNav) {
-    lightboxCounter.textContent = `${photoIndex + 1} / ${images.length}`;
-  }
+    lightboxTitle.textContent =
+        selectedItem.title;
 
-  lightboxScore.textContent = `Score: ${item.score}`;
+    lightboxDate.textContent =
+        formatDate(selectedItem.date);
+
+    lightboxScore.textContent =
+        `Score: ${selectedItem.score || "Pending"}`;
+
+    lightboxDesc.textContent =
+        selectedItem.description;
+
+    lightboxImage.className =
+        `lightbox-image thumb-${selectedItem.type}`;
+
+    setBackgroundImage(
+        lightboxImage,
+        images[photoIndex]
+    );
+
+    const multipleImages = images.length > 1;
+
+    lightboxImage.disabled = images.length === 0;
+
+    lightboxPrev.hidden = !multipleImages;
+
+    lightboxNext.hidden = !multipleImages;
+
+    lightboxCounter.hidden = !multipleImages;
+
+    lightboxCounter.textContent =
+        `${photoIndex + 1} / ${images.length}`;
+
+    // Update full-size viewer if it is currently open.
+    if (fullimageOverlay.classList.contains("open")) {
+        renderFullImage();
+    }
+
 }
 
-function closeLightbox() {
-  lightboxOverlay.classList.remove("open");
+
+// ========================================
+// PHOTO NAVIGATION
+// ========================================
+
+function changePhoto(direction) {
+
+    const images = selectedItem?.images || [];
+
+    if (images.length < 2) return;
+
+    photoIndex = (
+        photoIndex + direction + images.length
+    ) % images.length;
+
+    renderLightbox();
+
 }
 
 function showPrevPhoto() {
-  const items = currentItems();
-  const item = items[lightboxIndex];
-  const images = (item && item.images) || [];
-  if (images.length < 2) return;
-  photoIndex = (photoIndex - 1 + images.length) % images.length;
-  renderLightbox();
+    changePhoto(-1);
 }
 
 function showNextPhoto() {
-  const items = currentItems();
-  const item = items[lightboxIndex];
-  const images = (item && item.images) || [];
-  if (images.length < 2) return;
-  photoIndex = (photoIndex + 1) % images.length;
-  renderLightbox();
+    changePhoto(1);
 }
 
-lightboxClose.addEventListener("click", closeLightbox);
-lightboxPrev.addEventListener("click", showPrevPhoto);
-lightboxNext.addEventListener("click", showNextPhoto);
 
-lightboxOverlay.addEventListener("click", e => {
-  if (e.target === lightboxOverlay) closeLightbox();
-});
+// ========================================
+// CLOSE IMAGE GALLERY
+// ========================================
 
-const fullimageOverlay = document.getElementById("fullimage-overlay");
-const fullimageImg = document.getElementById("fullimage-img");
-const fullimageClose = document.getElementById("fullimage-close");
+function closeLightbox() {
 
-lightboxImage.addEventListener("click", () => {
-  if (!currentPhotoSrc) return;
-  fullimageImg.src = currentPhotoSrc;
-  fullimageOverlay.classList.add("open");
-});
+    fullimageOverlay.classList.remove("open");
 
-fullimageClose.addEventListener("click", () => {
-  fullimageOverlay.classList.remove("open");
-});
+    lightboxOverlay.classList.remove("open");
 
-fullimageOverlay.addEventListener("click", e => {
-  if (e.target === fullimageOverlay) fullimageOverlay.classList.remove("open");
-});
+    document.body.style.overflow = "";
 
-document.addEventListener("keydown", e => {
-  if (fullimageOverlay.classList.contains("open")) {
-    if (e.key === "Escape") fullimageOverlay.classList.remove("open");
-    return;
-  }
-  if (!lightboxOverlay.classList.contains("open")) return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowLeft") showPrevPhoto();
-  if (e.key === "ArrowRight") showNextPhoto();
-});
+    selectedItem = null;
 
-const avatarImg = document.getElementById("avatar-img");
-const avatarFallback = document.getElementById("avatar-fallback");
+    lastFocusedElement?.focus();
 
-function loadAvatarFromConfig() {
-  if (!AVATAR_IMAGE) return;
-  avatarImg.onload = () => {
-    avatarImg.style.display = "block";
-    avatarFallback.style.display = "none";
-  };
-  avatarImg.onerror = () => {
-    avatarImg.style.display = "none";
-    avatarFallback.style.display = "flex";
-  };
-  avatarImg.src = AVATAR_IMAGE;
 }
+
+
+// ========================================
+// OPEN FULL-SIZE IMAGE
+// ========================================
+
+function openFullImage() {
+
+    const images = selectedItem?.images || [];
+
+    if (!images[photoIndex]) return;
+
+    fullimageOverlay.classList.add("open");
+
+    renderFullImage();
+
+    fullimageClose.focus();
+
+}
+
+function renderFullImage() {
+
+    const images = selectedItem?.images || [];
+
+    const source = images[photoIndex];
+
+    if (!source) return;
+
+    fullimageImg.src = source;
+
+    fullimageImg.alt =
+        `${selectedItem.title} - Photo ${photoIndex + 1}`;
+
+    const multipleImages = images.length > 1;
+
+    fullimagePrev.hidden = !multipleImages;
+
+    fullimageNext.hidden = !multipleImages;
+
+    fullimageCounter.hidden = !multipleImages;
+
+    fullimageCounter.textContent =
+        `${photoIndex + 1} / ${images.length}`;
+
+}
+
+function closeFullImage() {
+
+    fullimageOverlay.classList.remove("open");
+
+    lightboxImage.focus();
+
+}
+
+
+// ========================================
+// GALLERY EVENT LISTENERS
+// ========================================
+
+lightboxClose.addEventListener(
+    "click",
+    closeLightbox
+);
+
+lightboxPrev.addEventListener(
+    "click",
+    showPrevPhoto
+);
+
+lightboxNext.addEventListener(
+    "click",
+    showNextPhoto
+);
+
+lightboxImage.addEventListener(
+    "click",
+    openFullImage
+);
+
+lightboxOverlay.addEventListener("click", event => {
+
+    if (event.target === lightboxOverlay) {
+        closeLightbox();
+    }
+
+});
+
+fullimageClose.addEventListener(
+    "click",
+    closeFullImage
+);
+
+fullimagePrev.addEventListener(
+    "click",
+    showPrevPhoto
+);
+
+fullimageNext.addEventListener(
+    "click",
+    showNextPhoto
+);
+
+fullimageOverlay.addEventListener("click", event => {
+
+    if (event.target === fullimageOverlay) {
+        closeFullImage();
+    }
+
+});
+
+
+// ========================================
+// KEYBOARD CONTROLS
+// ========================================
+
+document.addEventListener("keydown", event => {
+
+    const fullImageOpen =
+        fullimageOverlay.classList.contains("open");
+
+    const galleryOpen =
+        lightboxOverlay.classList.contains("open");
+
+    if (!galleryOpen && !fullImageOpen) return;
+
+    if (event.key === "Escape") {
+
+        if (fullImageOpen) {
+            closeFullImage();
+        } else {
+            closeLightbox();
+        }
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        event.preventDefault();
+
+        showPrevPhoto();
+
+    }
+
+    if (event.key === "ArrowRight") {
+
+        event.preventDefault();
+
+        showNextPhoto();
+
+    }
+
+});
+
+
+// ========================================
+// PROFILE IMAGE
+// ========================================
+
+function loadAvatar() {
+
+    const avatarImg =
+        document.getElementById("avatar-img");
+
+    const avatarFallback =
+        document.getElementById("avatar-fallback");
+
+    if (!AVATAR_IMAGE) return;
+
+    avatarImg.onload = () => {
+
+        avatarImg.hidden = false;
+
+        avatarFallback.hidden = true;
+
+    };
+
+    avatarImg.onerror = () => {
+
+        avatarImg.hidden = true;
+
+        avatarFallback.hidden = false;
+
+    };
+
+    avatarImg.src = AVATAR_IMAGE;
+
+}
+
+
+// ========================================
+// INITIALIZE WEBSITE
+// ========================================
 
 renderGrid();
-loadAvatarFromConfig();
+
+loadAvatar();
