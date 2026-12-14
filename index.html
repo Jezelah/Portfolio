@@ -1,108 +1,258 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio</title>
-<link rel="stylesheet" href="CSS & JS/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jezriel | Activity Portfolio</title>
+    <link rel="stylesheet" href="CSS & JS/style.css">
 </head>
+
 <body>
-<header class="topbar">
-  <div class="brand">
-    <div class="avatar">JR</div>
-    <div class="brand-text">
-      <p class="brand-name">Jezriel Margarette L. Ramos</p>
-      <p class="brand-sub">BSCS · 3rd Year</p>
-    </div>
-  </div>
 
-  <nav class="nav">
-    <button class="nav-item" data-view="about">About Me</button>
-    <button class="nav-item active" data-view="quiz">Quizzes</button>
-    <button class="nav-item" data-view="activity">Activities</button>
-    <button class="nav-item" data-view="exam">Examinations</button>
-  </nav>
-</header>
+    <!-- Navigation Bar -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="avatar">JR</div>
 
-<main class="main">
-
-  <section class="about-card" id="about">
-    <div class="about-avatar" id="about-avatar">
-      <div class="avatar-photo">
-        <img id="avatar-img" alt="Juan Dela Cruz" style="display:none;">
-        <span class="avatar-fallback" id="avatar-fallback">JR</span>
-      </div>
-    </div>
-    <div class="about-body">
-      <p class="eyebrow">About Me</p>
-      <h2>Hello, I'm Jezriel.</h2>
-      <p class="about-text">
-        A student passionate about learning and building things step by step.
-        This page collects my quizzes, activities, and examinations.
-      </p>
-      <div class="info-strip">
-        <div class="info-item">
-          <span class="info-label">Program</span>
-          <span class="info-value">BS in Computer Science</span>
+            <div class="brand-text">
+                <p class="brand-name">Jezriel Margarette L. Ramos</p>
+                <p class="brand-sub">BSCS · 3rd Year</p>
+            </div>
         </div>
-        <div class="info-item">
-          <span class="info-label">Year</span>
-          <span class="info-value">3rd Year</span>
+
+        <nav class="nav">
+            <button class="nav-item" data-view="about">
+                About Me
+            </button>
+
+            <button class="nav-item active" data-view="quiz">
+                Quizzes
+            </button>
+
+            <button class="nav-item" data-view="activity">
+                Activities
+            </button>
+
+            <button class="nav-item" data-view="exam">
+                Examinations
+            </button>
+
+            <button class="nav-item" data-view="project">
+                Project Scores
+            </button>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <!-- About Me -->
+        <section class="about-card" id="about">
+
+            <div class="about-avatar">
+                <div class="avatar-photo">
+
+                    <img
+                        id="avatar-img"
+                        alt="Jezriel Margarette L. Ramos"
+                        hidden
+                    >
+
+                    <span
+                        class="avatar-fallback"
+                        id="avatar-fallback"
+                    >
+                        JR
+                    </span>
+
+                </div>
+            </div>
+
+            <div class="about-body">
+
+                <p class="eyebrow">About Me</p>
+
+                <h2>Hello, I'm Jezriel.</h2>
+
+                <p class="about-text">
+                    A student passionate about learning and
+                    building things step by step. This portfolio
+                    contains my quizzes, activities, examinations,
+                    and project evaluation results.
+                </p>
+
+                <div class="info-strip">
+
+                    <div class="info-item">
+                        <span class="info-label">Program</span>
+                        <span class="info-value">
+                            BS in Computer Science
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Year</span>
+                        <span class="info-value">3rd Year</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Section</span>
+                        <span class="info-value">BSCS-3B</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="portfolio" id="portfolio">
+
+            <div class="portfolio-head">
+
+                <div>
+                    <p class="eyebrow">Portfolio</p>
+                    <h2 id="portfolio-title">Quizzes</h2>
+                </div>
+
+                <p class="hint" id="portfolio-hint">
+                    Tap a photo to open the gallery
+                </p>
+
+            </div>
+
+            <!-- Cards generated through JavaScript -->
+            <div class="grid" id="grid"></div>
+
+            <p class="empty-state" id="empty-state" hidden>
+                Nothing here yet. Check back once new work is posted.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Image Gallery -->
+    <div
+        class="lightbox-overlay"
+        id="lightbox-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lightbox-title"
+    >
+
+        <div class="lightbox-panel">
+
+            <div class="lightbox-header">
+
+                <span
+                    class="lightbox-eyebrow"
+                    id="lightbox-eyebrow"
+                ></span>
+
+                <button
+                    class="lightbox-close"
+                    id="lightbox-close"
+                    aria-label="Close gallery"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+            <h3 id="lightbox-title"></h3>
+
+            <p class="lightbox-date" id="lightbox-date"></p>
+
+            <div class="lightbox-photo">
+
+                <button
+                    class="lightbox-arrow prev"
+                    id="lightbox-prev"
+                    aria-label="Previous photo"
+                >
+                    &#10094;
+                </button>
+
+                <button
+                    class="lightbox-image"
+                    id="lightbox-image"
+                    aria-label="View full-size photo"
+                ></button>
+
+                <button
+                    class="lightbox-arrow next"
+                    id="lightbox-next"
+                    aria-label="Next photo"
+                >
+                    &#10095;
+                </button>
+
+                <span
+                    class="lightbox-counter"
+                    id="lightbox-counter"
+                    hidden
+                ></span>
+
+            </div>
+
+            <p class="lightbox-score" id="lightbox-score"></p>
+
+            <p class="lightbox-desc" id="lightbox-desc"></p>
+
         </div>
-        <div class="info-item">
-          <span class="info-label">Section</span>
-          <span class="info-value">BSCS-3B</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="portfolio">
-    <div class="portfolio-head">
-      <div>
-        <p class="eyebrow">Portfolio</p>
-        <h2 id="portfolio-title">Quizzes</h2>
-      </div>
-      <p class="hint">Tap a photo to open the gallery</p>
     </div>
 
-    <div class="grid" id="grid"></div>
+    <!-- Full Screen Image Viewer -->
+    <div
+        class="fullimage-overlay"
+        id="fullimage-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Full-size photo"
+    >
 
-    <p class="empty-state" id="empty-state" hidden>Nothing here yet. Check back once new work is posted.</p>
-  </section>
+        <button
+            class="lightbox-close"
+            id="fullimage-close"
+            aria-label="Close image"
+        >
+            &times;
+        </button>
 
-</main>
+        <button
+            class="lightbox-arrow fullimage-prev"
+            id="fullimage-prev"
+            aria-label="Previous photo"
+        >
+            &#10094;
+        </button>
 
-<div class="lightbox-overlay" id="lightbox-overlay">
-  <div class="lightbox-panel">
-    <div class="lightbox-header">
-      <span class="lightbox-eyebrow" id="lightbox-eyebrow"></span>
-      <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+        <img
+            class="fullimage-img"
+            id="fullimage-img"
+            alt="Portfolio evaluation photo"
+        >
+
+        <button
+            class="lightbox-arrow fullimage-next"
+            id="fullimage-next"
+            aria-label="Next photo"
+        >
+            &#10095;
+        </button>
+
+        <span
+            class="fullimage-counter"
+            id="fullimage-counter"
+            hidden
+        ></span>
+
     </div>
 
-    <h3 id="lightbox-title"></h3>
-    <p class="lightbox-date" id="lightbox-date"></p>
+    <script src="CSS & JS/script.js"></script>
 
-    <div class="lightbox-photo">
-      <button class="lightbox-arrow prev" id="lightbox-prev" aria-label="Previous photo">&#10094;</button>
-      <div class="lightbox-image" id="lightbox-image"></div>
-      <button class="lightbox-arrow next" id="lightbox-next" aria-label="Next photo">&#10095;</button>
-      <span class="lightbox-counter" id="lightbox-counter" hidden></span>
-    </div>
-
-    <p class="lightbox-score" id="lightbox-score"></p>
-  </div>
-</div>
-
-<div class="fullimage-overlay" id="fullimage-overlay">
-  <button class="lightbox-close" id="fullimage-close" aria-label="Close">&times;</button>
-  <img class="fullimage-img" id="fullimage-img" alt="Full size photo">
-</div>
-
-<script src="CSS & JS/script.js"></script>
 </body>
-<<<<<<< HEAD
 </html>
-=======
-</html>
->>>>>>> 3a88c2cc575fdaee58b2c451aa37951164060a10
